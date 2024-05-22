@@ -1,12 +1,14 @@
 Summary:	Library for easy parsing of XMP metadata
 Name:		exempi
 Version:	2.4.5
-Release:	2%{?dist}
+Release:	4%{?dist}
 License:	BSD
 Group:		System Environment/Libraries
 URL:		http://libopenraw.freedesktop.org/wiki/Exempi
 Source0:	http://libopenraw.freedesktop.org/download/%{name}-%{version}.tar.bz2
 Patch0:		CVE-2018-12648.patch
+Patch0001:  0001-CVE-2020-18651-Issue-13-Fix-a-buffer-a-overflow-in-I.patch
+Patch0002:  0002-CVE-20220-18652-Bug-12-Invalid-WebP-cause-memory-ove.patch
 BuildRequires:	gcc-c++
 BuildRequires:	boost-devel expat-devel zlib-devel pkgconfig
 # Work around for aarch64 support (https://bugzilla.redhat.com/show_bug.cgi?id=925327)
@@ -31,6 +33,8 @@ developing with exempi.
 %prep
 %setup -q
 %patch0 -p1
+%patch1 -p1
+%patch2 -p1
 
 %build
 libtoolize -vi
@@ -69,6 +73,14 @@ rm -rf %{buildroot}%{_libdir}/*.a
 %{_libdir}/pkgconfig/*.pc
 
 %changelog
+* Mon Jan 08 2024 Matej Mužila <mmuzila@redhat.com> - 2.4.5-4
+- Fix CVE-2020-18652
+- Resolves: RHEL-5416
+
+* Mon Jan 08 2024 Matej Mužila <mmuzila@redhat.com> - 2.4.5-3
+- Fix CVE-2020-18651
+- Resolves: RHEL-5415
+
 * Wed Sep 26 2018 Nikola Forró <nforro@redhat.com> - 2.4.5-2
 - Fix CVE-2018-12648
   Resolves #1594644
